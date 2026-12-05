@@ -27,5 +27,5 @@ form.card button{width:100%;font-size:20px;border-radius:30px;min-height:58px}.s
 [hidden]{display:none!important}
 .blk{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin:14px 0}.blk img,.blk video{width:100%;border-radius:12px;display:block}.blk p{margin:0;font-size:18px;font-weight:600;line-height:1.5}#bar.off{display:none}.bed{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}.bed.off{opacity:.4}.bed textarea{flex:1}
 
-@media(min-width:900px){main{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:32px;align-items:start;padding:24px}#R{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}#R h1{margin-top:0}#bar{display:none}body{padding-bottom:0}}
+@media(min-width:900px){main:has(>#L){max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:32px;align-items:start;padding:24px}#R{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}#R h1{margin-top:0}#bar{display:none}body{padding-bottom:0}}
 .pr{white-space:nowrap}
