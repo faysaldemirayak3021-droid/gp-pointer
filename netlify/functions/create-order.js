@@ -20,5 +20,5 @@ exports.handler = async (event) => {
       source: s(u.source) || 'direct', utmSource: s(u.source), utmCampaign: s(u.campaign), utmContent: s(u.content), utmMedium: s(u.medium), note: '' } });
     if (r.duplicate && !r.same) return json(409, { error: 'Bu sipariş az önce alındı. Ekibimiz sizi arayacak.' });
     return json(200, { ok: true, orderNo });
-  } catch (e) { console.error(e); return json(500, { error: 'Hata:' + e.message }); }
+  } catch (e) { console.error(e); return json(500, { error: 'Siparişiniz kaydedilmedi. Lütfen tekrar deneyin.'}); }
 };
