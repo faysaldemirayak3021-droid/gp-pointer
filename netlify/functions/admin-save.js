@@ -8,7 +8,7 @@ exports.handler = async (event) => {
   const cur = await loadCfg(event), out = {};
   ['siteName', 'productName', 'freeShippingText', 'legalNote'].forEach((k) => (out[k] = t(d[k], 200)));
   out.shortDesc = t(d.shortDesc, 1000); out.infoText = t(d.infoText, 500);
-  out.metaPixelId = t(d.metaPixelId, 20).replace(/\D/g, '');
+  out.showText = d.showText !== false; out.metaPixelId = t(d.metaPixelId, 20).replace(/\D/g, '');
   out.boxContents = (d.boxContents || []).slice(0, 12).map((x) => t(x, 120)).filter(Boolean);
   out.seller = {}; Object.keys(cur.seller).forEach((k) => (out.seller[k] = t((d.seller || {})[k], 300)));
   out.legal = {}; Object.keys(cur.legal).forEach((k) => { const a = (d.legal || {})[k] || cur.legal[k]; out.legal[k] = [t(a[0], 100), t(a[1], 8000)]; });
