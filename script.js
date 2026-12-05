@@ -44,19 +44,20 @@ async function init() {
   if (!C.packages) { const p = C.pricing, pc = (a, o) => (o > a ? Math.round((1 - a / o) * 100) : 0), o2 = p.list * 2; C.packages = [{ id: '1', label: '1 Adet GP POINTER', qty: 1, total: p.single, old: p.list > p.single ? p.list : 0, badge: pc(p.single, p.list) ? '%' + pc(p.single, p.list) + ' indirim' : '' }, { id: '2', label: '2 Adet GP POINTER', qty: 2, total: p.doubleTotal, old: o2 > p.doubleTotal ? o2 : 0, badge: pc(p.doubleTotal, o2) ? '%' + pc(p.doubleTotal, o2) + ' indirim' : '' }]; }
   C.images = (C.images || []).map((x) => (typeof x === 'string' ? x : x.id.startsWith('static:') ? x.id.slice(7) : '/.netlify/functions/image?id=' + x.id));
   document.title = C.siteName + ' - ' + C.productName;
-  $('brand').textContent = C.siteName; $('ship').textContent = C.freeShippingText; $('free').textContent = '✓ ' + C.freeShippingText; $('pn').textContent = C.productName; $('title').textContent = C.productName; $('desc').textContent = C.shortDesc; $('info').textContent = C.infoText || '';
+  $('brand').textContent = C.siteName; $('ship').textContent = C.freeShippingText; $('free').textContent = '✓ ' + C.freeShippingText; $('pn').textContent = C.productName; $('title').textContent = C.productName; $('desc').textContent = C.shortDesc; $('info').textContent = C.infoText || ''; if (C.showText === false) ['title', 'desc', 'box'].forEach((i) => ($(i).style.display = 'none'));
   C.images.forEach((src) => { const i = new Image(); i.src = src; i.loading = 'lazy'; i.alt = C.productName; i.onerror = () => i.remove(); i.onclick = toForm; $('gallery').append(i); });
   (C.blocks || []).forEach((b) => {
     const d = document.createElement('div'); d.className = 'blk';
-    d.innerHTML = (b.kind === 'video' ? `<video src="${b.src}" autoplay muted loop playsinline preload="metadata"></video>` : `<img src="${b.src}" alt="" loading="lazy">`) + '<p></p>';
-    d.querySelector('p').textContent = b.text; d.firstChild.onclick = toForm; $('blocks').append(d);
+    d.innerHTML = (b.kind === 'video' ? `<video src="${b.src}" autoplay muted loop playsinline controls preload="metadata"></video>` : `<img src="${b.src}" alt="" loading="lazy">`) + '<p></p>';
+    d.querySelector('p').textContent = b.text; d.firstChild.onerror = () => d.remove(); if (b.kind !== 'video') d.firstChild.onclick = toForm; $('blocks').append(d);
   });
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => $('bar').classList.toggle('off', e.isIntersecting)).observe($('f'));
   $('box').innerHTML = C.boxContents.map((x) => `<li>${x}</li>`).join('');
   $('pkgs').innerHTML = C.packages.map((p, n) => `<label class="pk"><span class="pl"><input type="radio" name="pk" value="${p.id}" ${n ? '' : 'checked'}> <b>${p.label}</b>${p.badge ? ` <em>${p.badge}</em>` : ''}</span><span class="pr">${p.old ? `<s>${tl(p.old)}</s> ` : ''}<b>${tl(p.total)}</b></span></label>`).join('');
   document.querySelectorAll('[name=pk]').forEach((r) => r.addEventListener('change', sum)); sum();
-  const L = [['kvkk', 'KVKK Aydınlatma Metni'], ['gizlilik', 'Gizlilik Politikası'], ['cerez', 'Çerez Politikası'], ['hizmet', 'Hizmet Şartları'], ['iletisim', 'İletişim Bilgileri'], ['onbilgi', 'Ön Bilgilendirme Formu'], ['mesafeli', 'Mesafeli Satış Sözleşmesi'], ['cerez-tercih', 'Çerez Tercihleri']];
-  $('links').innerHTML = L.map(([k, t]) => `<a data-k="${k}">${t}</a>`).join('');
+  const L = [['kvkk', 'KVKK Aydınlatma Metni'], ['cerez', 'Çerez Politikası'], ['iletisim', 'İletişim Bilgileri'], ['onbilgi', 'Ön Bilgilendirme Formu'], ['mesafeli', 'Mesafeli Satış Sözleşmesi'], ['cerez-tercih', 'Çerez Tercihleri']];
+  $('trust').innerHTML = ['🔒 Güvenli bağlantı', 'Kapıda ödeme', C.freeShippingText, 'Telefonla sipariş teyidi'].filter(Boolean).map((x) => `<span>${x}</span>`).join(' ');
+  $('links').innerHTML = L.map(([k, t]) => `<a data-k="${k}">${t}</a>`).join(' ');
   $('links').onclick = (e) => e.target.dataset.k && open_(e.target.dataset.k);
   $('ckY').onclick = () => consent('yes'); $('ckN').onclick = () => consent('no');
   const c = localStorage.getItem('gp-consent'); if (c === 'yes') loadPixel(); else if (!c) $('ck').hidden = false;
